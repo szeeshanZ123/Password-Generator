@@ -1,4 +1,4 @@
-// ====== Element references ======
+
 const passwordOutput = document.getElementById("passwordOutput");
 const copyBtn = document.getElementById("copyBtn");
 const lengthInput = document.getElementById("lengthInput");
@@ -11,18 +11,16 @@ const clearBtn = document.getElementById("clearBtn");
 const strengthText = document.getElementById("strengthText");
 const strengthFill = document.querySelector("#strengthBar .fill");
 
-// ====== Character generator helpers ======
 const lowerChars = "abcdefghijklmnopqrstuvwxyz";
 const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const numberChars = "0123456789";
 const symbolChars = "!@#$%^&*()-_=+[]{};:,.<>/?";
 
-// returns a random character from a string
 function randChar(str) {
   return str[Math.floor(Math.random() * str.length)];
 }
 
-// Fisher-Yates shuffle for arrays
+
 function shuffleArray(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -31,7 +29,7 @@ function shuffleArray(arr) {
   return arr;
 }
 
-// ====== Core password generation ======
+
 function generatePassword() {
   const length = parseInt(lengthInput.value, 10);
   const useLower = lowercaseCb.checked;
@@ -39,13 +37,13 @@ function generatePassword() {
   const useNumber = numbersCb.checked;
   const useSymbol = symbolsCb.checked;
 
-  // validate at least one type selected
+
   if (!useLower && !useUpper && !useNumber && !useSymbol) {
     alert("Please select at least one character type.");
     return "";
   }
 
-  // ensure length is within allowed bounds
+  
   const minLen = 4,
     maxLen = 64;
   const finalLen = Math.max(
@@ -59,10 +57,10 @@ function generatePassword() {
   if (useNumber) selectedPools.push(numberChars);
   if (useSymbol) selectedPools.push(symbolChars);
 
-  // Guarantee at least one char from each selected type
+  
   const guaranteed = selectedPools.map((pool) => randChar(pool));
 
-  // Fill the rest randomly from combined pool
+  
   const combined = selectedPools.join("");
   const remainingCount = finalLen - guaranteed.length;
   const resultChars = [...guaranteed];
@@ -70,12 +68,10 @@ function generatePassword() {
     resultChars.push(randChar(combined));
   }
 
-  // Shuffle to avoid predictable guaranteed-first pattern
   const password = shuffleArray(resultChars).join("");
   return password;
 }
 
-// ====== Strength estimator (simple heuristic) ======
 function estimateStrength(pw) {
   if (!pw) return { score: 0, label: "-" };
 
@@ -87,7 +83,6 @@ function estimateStrength(pw) {
   if (/[0-9]/.test(pw)) score += 1;
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
 
-  // normalize to 0-100
   const max = 6;
   const percent = Math.min(100, Math.round((score / max) * 100));
   let label = "Weak";
@@ -96,7 +91,6 @@ function estimateStrength(pw) {
   return { score: percent, label };
 }
 
-// ====== UI: generate, copy, clear ======
 generateBtn.addEventListener("click", () => {
   const pw = generatePassword();
   passwordOutput.value = pw;
@@ -126,7 +120,6 @@ clearBtn.addEventListener("click", () => {
   strengthFill.style.width = "0%";
 });
 
-// allow Enter key to generate
 lengthInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") generateBtn.click();
 });

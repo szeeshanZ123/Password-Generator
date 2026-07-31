@@ -1,33 +1,35 @@
-# Password-Generator
+# 🔑 Password Generator
 
-A simple, user-friendly web application that generates strong, random passwords with customizable options. Perfect for creating secure passwords for your online accounts.
+A sleek, lightweight, and secure web application that generates strong, randomized passwords based on customizable criteria. Designed to help users protect their digital accounts with unbreachable credentials.
 
-## Features
+---
 
-- ✨ **Generate Strong Passwords** - Create random passwords with a single click
-- 🎛️ **Customizable Options** - Control password length and character types
-- 🔢 **Include Numbers** - Add numeric characters to your password
-- 🔣 **Include Symbols** - Add special characters for extra security
-- 🔤 **Uppercase/Lowercase** - Choose to include both cases or customize
-- 📋 **Copy to Clipboard** - One-click copy functionality
-- 🎨 **Clean, Intuitive UI** - Easy to use interface for all users
+## ✨ Features
 
-## Technology Stack
+*   **Customizable Password Length:** Choose the exact length that matches your security requirements.
+*   **Granular Character Selection:**
+    *   🔢 **Numbers:** Include numeric digits (`0-9`).
+    *   🔣 **Symbols:** Add special characters (e.g., `!@#$%^&*`) for maximum complexity.
+    *   🔤 **Case Customization:** Seamlessly toggle between uppercase (`A-Z`) and lowercase (`a-z`) characters.
+*   **One-Click Copy:** Instant "Copy to Clipboard" functionality for a seamless workflow.
+*   **Clean & Responsive UI:** Modern, intuitive design that looks great on mobile, tablet, and desktop devices.
+*   **Client-Side Security:** Password generation happens entirely in the browser. No data is sent to a server, ensuring absolute privacy.
 
-- **HTML** - Structure and markup
-- **CSS** - Styling and responsive design
-- **JavaScript** - Core password generation logic and interactivity
+---
 
-## Getting Started
+## 🛠️ Technology Stack
 
-### Prerequisites
+*   **HTML5** – Structured semantic layout.
+*   **CSS3** – Modern, responsive styling with a focus on user experience.
+*   **JavaScript (ES6+)** – Client-side password generation logic and DOM manipulation.
 
-- A modern web browser (Chrome, Firefox, Safari, Edge, etc.)
-- No installation or dependencies required
+---
 
-### Installation
+## 📂 Project Structure
 
-1. Clone the repository:
-```bash
-git clone https://github.com/szeeshanZ123/Password-Generator.git
-cd Password-Generator
+```text
+Password-Generator/
+│
+├── index.html        # Main application markup
+├── style.css         # UI layout and styling
+└── script.js         # Core password generation and copy logic

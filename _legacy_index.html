@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hall of Magical Innovations - Login</title>
+    <link rel="stylesheet" href="_legacy_style.css" />
+  </head>
+  <body>
+    <!-- Background Image -->
+    <div
+      class="bg-wrapper"
+      style="background-image: url(&quot;images/Platform.png&quot;)"
+    ></div>
+
+    <div class="login-container">
+      <div class="login-card">
+        <img
+          src="images/HPFULLGold.png"
+          alt="Hogwarts Logo"
+          class="login-logo"
+        />
+
+        <h2 class="magical-font" style="margin-bottom: 1.5rem">
+          Student Identification
+        </h2>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="studentName">Wizard / Witch Name</label>
+            <input
+              type="text"
+              id="studentName"
+              class="input-magic"
+              placeholder="e.g. Harry Potter"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="collegeName">College / House</label>
+            <input
+              type="text"
+              id="collegeName"
+              class="input-magic"
+              placeholder="e.g. Gryffindor Tower"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn-magic"
+            style="width: 100%; margin-top: 1rem"
+          >
+            Enter the Hall ✨
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="bgMusic" loop>
+      <source src="Audio/shortHP.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
